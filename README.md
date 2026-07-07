@@ -10,13 +10,10 @@
 
 ## Overview
 
-**ChangJuan** is a comprehensive benchmark for evaluating **book-length Chinese stories**. It is designed to support systematic research on long-form narrative evaluation, with a focus on culturally grounded, aspect-aware, and interpretable assessment.
+Automatic evaluation of book-length stories remains underexplored, particularly for non-English literature. We introduce ChangJuan, the first benchmark for book-length Chinese story evaluation, comprising 300 novels with metadata, human ratings, and large-scale user reviews. To mitigate the subjectivity of raw reviews, we propose a distillation method to aggregate them into generally agreed viewpoints (pros and cons) across key evaluation aspects such as plot and character. We conduct
+systematic experiments to benchmark current LLMs, analyze aspect importance, and examine genre differences. For book-length story evaluation, we propose an enhanced summary-based method that leverages length-detail balanced summaries and representative excerpts, generates aspect-specific reviews, and considers genre-aware aspect weighting to assign a final score. Using this framework and our distilled viewpoints, we fine-tune an 8B model, CLEM, which outperforms open-source baselines and raises Qwen3’s Kendall’s tau correlation with human judgments from 24.8 to 34.1.
 
-The benchmark contains **300 Chinese novels** together with metadata, human ratings, large-scale user reviews, summaries, and distilled evaluation viewpoints. To reduce the subjectivity and noise of raw reviews, ChangJuan introduces a viewpoint distillation pipeline that aggregates individual opinions into broadly shared **pros and cons** across key evaluation aspects.
-
-Beyond the benchmark itself, the paper proposes an enhanced **summary-based evaluation framework** for efficiently evaluating book-length stories, and introduces **CLEM**, an 8B Chinese Long-form Evaluation Model trained with the constructed objective reviews.
-
-
+![Data construction process](fig1.png)
 
 ## Data and Code
 
